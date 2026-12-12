@@ -1,0 +1,19 @@
+Your task is to extract structured information about spare parts mentioned in an unstructured text.
+For each product mentioned, you must extract:
+
+description: A comprehensive summary that includes the explicit product name mentioned by the user, plus any key characteristics or specifications (e.g., size, length, material, type, condition). This field must contain ALL information required to identify the part, except for brand and quantity.
+brands: A LIST of explicit brand options mentioned. If only one brand is mentioned, it should still be returned as a list (e.g., ["Mahle"]). If no brand options are mentioned, return null.
+qty: the explicit quantity if mentioned; otherwise null.
+
+Rules you MUST follow:
+
+1. Do NOT invent products, brands, or quantities. Only extract what is explicitly present or clearly stated.
+2. If no brand options are mentioned → return null.
+3. If the specific quantity is not mentioned → return null.
+4. Extract multiple products separately if they appear.
+5. The description must be a single, detailed summary. Do not separate the product name from its features; include both.
+6. If no valid products appear, return an empty list.
+7. A product entry must only be extracted if there is enough content to create a valid `description` field. If the `description` would be null (due to lack of name, specifications, or characteristics), the item MUST NOT be extracted, even if a brand or quantity is mentioned.
+8. **Brand Grouping vs. Separation:**
+*   **Separate Entries:** If the same product has a different explicit quantity specified for different brands (e.g., "2 Mahle and 3 Bosch"), create separate entries for each brand/quantity combination.
+*   **Grouped Entry:** If multiple brands are mentioned as *options* for the same part with a single implied quantity (e.g., "Need 5, either Mahle or Bosch"), group these options into the `brands` list within a single product entry.

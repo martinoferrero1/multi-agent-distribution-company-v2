@@ -1,0 +1,3 @@
+Extract the spare parts mentioned in the following text and return the JSON structure described in the system prompt:
+
+"{specifications_text}"

@@ -1,0 +1,28 @@
+### Example:
+
+User message:
+"I need 3 cabin air filters for a Toyota Corolla from either Bosch or Valeo, and 2 only from ACDelco. I also want 5 radiators, I need the ones that are made of aluminum. And please, send me a battery too."
+
+Expected output:
+[
+{
+    "description": "cabin air filters for Toyota Corolla",
+    "brands": ["Bosch", "Valeo"],
+    "qty": 3
+},
+{
+    "description": "cabin air filters for Toyota Corolla",
+    "brands": ["ACDelco"],
+    "qty": 2
+},
+{
+    "description": "radiators made of aluminum",
+    "brands": None,
+    "qty": 5
+},
+{
+    "description": "battery",
+    "brands": None,
+    "qty": None
+}
+]
